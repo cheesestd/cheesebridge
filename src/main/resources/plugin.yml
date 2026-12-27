@@ -1,0 +1,48 @@
+name: CheeseBridge
+version: '1.2.0'
+main: xyz.cheesestd.cheesebridge.CheeseBridgePlugin
+api-version: '1.21'
+description: Проверка входа только через Epoch Launcher
+author: siiam96
+website: https://cheesestd.xyz
+
+commands:
+  cheesebridge:
+    description: Управление CheeseBridge
+    usage: /cheesebridge [status|reload|sessions|bypass|version]
+    aliases: [cb]
+    permission: cheesebridge.use
+    permission-message: "§cНедостаточно прав."
+
+permissions:
+  cheesebridge.use:
+    description: Доступ к команде /cheesebridge (/cb)
+    default: op
+  cheesebridge.admin:
+    description: Полный доступ ко всем командам CheeseBridge
+    default: op
+    children:
+      cheesebridge.use: true
+      cheesebridge.command.status: true
+      cheesebridge.command.reload: true
+      cheesebridge.command.sessions: true
+      cheesebridge.command.bypass: true
+      cheesebridge.command.version: true
+  cheesebridge.command.status:
+    description: Просмотр статуса CheeseBridge
+    default: op
+  cheesebridge.command.reload:
+    description: Перезагрузка конфигурации CheeseBridge
+    default: op
+  cheesebridge.command.sessions:
+    description: Просмотр активных сессий CheeseBridge
+    default: op
+  cheesebridge.command.bypass:
+    description: Управление временным обходом проверки
+    default: op
+  cheesebridge.command.version:
+    description: Просмотр версии CheeseBridge
+    default: op
+  cheesebridge.bypass:
+    description: Постоянный обход проверки лаунчера (через LuckPerms)
+    default: false

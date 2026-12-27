@@ -1,0 +1,28 @@
+# CheeseBridge — проверка входа только через Epoch Launcher
+
+validation:
+  # false — полностью отключить проверку (полезно для отладки).
+  enabled: true
+
+api:
+  # Адрес проверки билета на стороне API Epoch.
+  url: "https://api.cheesestd.xyz/v2/server/join-ticket/check"
+  # Должен совпадать с CHEESEBRIDGE_SERVER_KEY в .env API.
+  server-key: "CHANGE_ME_SERVER_KEY"
+  # Таймаут запроса к API в миллисекундах.
+  timeout-ms: 2000
+  # true — пускать игроков, если API недоступен (менее безопасно).
+  fail-open: false
+
+bypass:
+  # Разрешить постоянный обход через право LuckPerms.
+  enabled: true
+  permission: "cheesebridge.bypass"
+  # Максимальная длительность временного обхода командой /cb bypass.
+  max-duration-minutes: 10080
+
+messages:
+  prefix: "&8[&bCheeseBridge&8]&r "
+  kick-denied: "&cВход на сервер только через Epoch Launcher.\n&7Скачай лаунчер: &fhttps://cheesestd.xyz"
+  kick-unavailable: "&cНе удалось проверить вход через лаунчер.\n&7Попробуй подключиться ещё раз чуть позже."
+  no-permission: "&cНедостаточно прав."
